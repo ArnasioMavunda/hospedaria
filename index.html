@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMS, layout do sistema</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:#eef1f5;color:#17202e;display:flex;min-height:100vh}
+nav{width:220px;flex:none;background:#14284b;padding:16px 10px}
+nav h1{color:#fff;margin:0 10px 18px;font-size:24px}
+nav a{display:block;color:#fff;text-decoration:none;padding:12px;border-radius:6px}
+nav a:hover{background:#203a66}
+main{flex:1;min-width:0;padding:24px}
+section{display:none}
+section:target{display:block}
+main:not(:has(section:target)) #dashboard{display:block}
+body:not(:has(main section:target)) a[href="#dashboard"]{background:#2c4470}
+h2{font-size:17px;margin:0 0 10px}
+.title{font-size:26px;margin:0 0 18px}
+.box{background:#fff;border:1px solid #d8dee8;border-radius:8px;padding:16px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:14px}
+.grid .box{margin:0}
+.grid strong{display:block;font-size:26px}
+.grid + *{margin-top:16px}
+.board{display:grid;grid-template-columns:repeat(9,minmax(70px,1fr));gap:8px;overflow-x:auto;background:#14284b;padding:14px;border-radius:10px}
+.key{text-align:center;text-decoration:none;font-size:12px;padding:8px 4px 12px;border-radius:6px 6px 28px 28px}
+.key b{display:block;font-size:28px}
+.livre{background:#dcf2e3;color:#14592c}
+.ocupado{background:#dde6f7;color:#14284b}
+.reservado{background:#fdf0c4;color:#6b4e00}
+.limpeza{background:#e8e3f6;color:#44307a}
+.manut{background:#fbe0de;color:#8c1d16}
+.tag{padding:4px 10px;border-radius:99px;font-weight:600}
+button{background:#14284b;color:#fff;border:1px solid #14284b;border-radius:6px;padding:11px 18px;font:inherit;cursor:pointer;margin-bottom:8px}
+button.sec{background:#fff;color:#14284b}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+label{display:flex;flex-direction:column;gap:4px}
+input{font:inherit;padding:10px;border:1px solid #9aa5b8;border-radius:6px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e4e8ef}
+.scroll{overflow-x:auto}
+.cal{display:grid;grid-template-columns:90px repeat(7,minmax(70px,1fr));grid-auto-rows:46px;align-items:center;border-bottom:1px solid #e4e8ef}
+.cal > *{grid-row:1}
+.cal.head{font-weight:600}
+.cal em{font-style:normal;margin:0 3px;padding:7px;border-radius:6px}
+#login{position:fixed;inset:0;background:#14284b;place-items:center;padding:16px}
+#login:target{display:grid}
+#login .box{width:min(360px,100%)}
+#login label{margin-bottom:12px}
+#login a{display:block;text-align:center;background:#14284b;color:#fff;padding:12px;border-radius:6px;text-decoration:none}
+@media(max-width:900px){
+body{flex-direction:column}
+nav{width:100%;display:flex;overflow-x:auto;align-items:center;white-space:nowrap}
+nav h1{margin:0 10px}
+main{padding:14px}
+}
+body:has(#dashboard:target) a[href="#dashboard"]{background:#2c4470}
+body:has(#quartos:target) a[href="#quartos"]{background:#2c4470}
+body:has(#reservas:target) a[href="#reservas"]{background:#2c4470}
+body:has(#clientes:target) a[href="#clientes"]{background:#2c4470}
+body:has(#estadias:target) a[href="#estadias"]{background:#2c4470}
+body:has(#restaurante:target) a[href="#restaurante"]{background:#2c4470}
+body:has(#caixa:target) a[href="#caixa"]{background:#2c4470}
+body:has(#relatorios:target) a[href="#relatorios"]{background:#2c4470}
+body:has(#utilizadores:target) a[href="#utilizadores"]{background:#2c4470}
+body:has(#config:target) a[href="#config"]{background:#2c4470}
+</style>
+</head>
+<body>
+<nav>
+<h1>HMS</h1>
+<a href="#dashboard">Painel</a>
+<a href="#quartos">Quartos</a>
+<a href="#reservas">Reservas</a>
+<a href="#clientes">Clientes</a>
+<a href="#estadias">Check-in e check-out</a>
+<a href="#restaurante">Restaurante</a>
+<a href="#caixa">Caixa</a>
+<a href="#relatorios">Relatórios</a>
+<a href="#utilizadores">Utilizadores</a>
+<a href="#config">Configurações</a>
+<a href="#login">Terminar sessão</a>
+</nav>
+<main>
+<p>Demonstração do layout, com dados de exemplo.</p>
+<section id="dashboard">
+<h2 class="title">Painel</h2>
+<div class="board">
+<a href="#quartos" class="key livre"><b>1</b>Disponível</a>
+<a href="#quartos" class="key ocupado"><b>2</b>Ocupado</a>
+<a href="#quartos" class="key livre"><b>3</b>Disponível</a>
+<a href="#quartos" class="key reservado"><b>4</b>Reservado</a>
+<a href="#quartos" class="key livre"><b>5</b>Disponível</a>
+<a href="#quartos" class="key livre"><b>6</b>Disponível</a>
+<a href="#quartos" class="key ocupado"><b>7</b>Ocupado</a>
+<a href="#quartos" class="key limpeza"><b>8</b>Em limpeza</a>
+<a href="#quartos" class="key livre"><b>9</b>Disponível</a>
+</div><div class="grid">
+<div class="box">Hóspedes alojados<strong>2</strong></div>
+<div class="box">Check-ins hoje<strong>1</strong></div>
+<div class="box">Check-outs hoje<strong>2</strong></div>
+<div class="box">Receita do dia<strong>— Kz</strong></div>
+<div class="box">Pagamentos pendentes<strong>— Kz</strong></div>
+<div class="box">Dívidas em aberto<strong>— Kz</strong></div>
+</div><div class="box scroll"><table>
+<tr><th>Hora</th><th>Movimento</th><th>Cliente</th><th>Quarto</th></tr>
+<tr><td>12:00</td><td>Saída</td><td>Cliente B</td><td>2</td></tr>
+<tr><td>14:00</td><td>Entrada</td><td>Cliente A</td><td>4</td></tr>
+</table></div>
+</section>
+<section id="quartos">
+<h2 class="title">Quartos</h2>
+<button>Novo quarto</button><div class="grid">
+<div class="box"><h2>Quarto 1</h2><span class="tag livre">Disponível</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 2</h2><span class="tag ocupado">Ocupado</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 3</h2><span class="tag livre">Disponível</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 4</h2><span class="tag reservado">Reservado</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 5</h2><span class="tag livre">Disponível</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 6</h2><span class="tag livre">Disponível</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 7</h2><span class="tag ocupado">Ocupado</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 8</h2><span class="tag limpeza">Em limpeza</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+<div class="box"><h2>Quarto 9</h2><span class="tag livre">Disponível</span><p>Hora: — Kz<br>Noite: — Kz</p><button class="sec">Ver detalhes</button></div>
+</div>
+</section>
+<section id="reservas">
+<h2 class="title">Reservas</h2>
+<button>Nova reserva</button><div class="box scroll"><div class="cal head"><span>Quarto</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+<div class="cal"><span>Quarto 1</span></div>
+<div class="cal"><span>Quarto 2</span><em class="ocupado" style="grid-column:2/span 2">Cliente B</em></div>
+<div class="cal"><span>Quarto 3</span></div>
+<div class="cal"><span>Quarto 4</span><em class="reservado" style="grid-column:2/span 3">Cliente A</em></div>
+<div class="cal"><span>Quarto 5</span></div>
+<div class="cal"><span>Quarto 6</span></div>
+<div class="cal"><span>Quarto 7</span><em class="ocupado" style="grid-column:3/span 2">Cliente C</em></div>
+<div class="cal"><span>Quarto 8</span></div>
+<div class="cal"><span>Quarto 9</span></div>
+</div><div class="box">
+<h2>Nova reserva</h2>
+<div class="form">
+<label>Cliente<input></label>
+<label>Quarto<input></label>
+<label>Entrada<input></label>
+<label>Saída<input></label>
+<label>Modalidade (hora ou noite)<input></label>
+<label>Hóspedes<input></label>
+<label>Adiantamento<input></label>
+<label>Observações<input></label>
+</div>
+<button>Guardar reserva</button>
+</div>
+</section>
+<section id="clientes">
+<h2 class="title">Clientes</h2>
+<div class="box scroll"><table>
+<tr><th>Nome</th><th>Tipo</th><th>Contacto</th><th>Dívida</th></tr>
+<tr><td>Cliente A</td><td>Particular</td><td>—</td><td>— Kz</td></tr>
+<tr><td>Empresa D</td><td>Empresa</td><td>—</td><td>— Kz</td></tr>
+</table></div><div class="box">
+<h2>Novo cliente</h2>
+<div class="form">
+<label>Nome ou nome comercial<input></label>
+<label>Tipo<input></label>
+<label>Telefone<input></label>
+<label>Documento ou NIF<input></label>
+<label>Endereço<input></label>
+<label>Responsável (empresa)<input></label>
+</div>
+<button>Guardar cliente</button>
+</div>
+</section>
+<section id="estadias">
+<h2 class="title">Check-in e check-out</h2>
+<div class="box">
+<h2>Check-in</h2>
+<div class="form">
+<label>Código da reserva<input></label>
+<label>Documento<input></label>
+<label>Acompanhantes<input></label>
+<label>Pagamento na entrada<input></label>
+</div>
+<button>Confirmar entrada</button>
+</div><div class="box scroll"><table>
+<tr><th>Conta do quarto 2</th><th>Valor</th></tr>
+<tr><td>Alojamento</td><td>— Kz</td></tr>
+<tr><td>Consumos do restaurante</td><td>— Kz</td></tr>
+<tr><td>Já pago</td><td>— Kz</td></tr>
+<tr><td><b>Saldo</b></td><td><b>— Kz</b></td></tr>
+</table></div><button>Fazer check-out</button>
+</section>
+<section id="restaurante">
+<h2 class="title">Restaurante</h2>
+<div class="grid">
+<div class="box">Refeição (exemplo)<strong>— Kz</strong></div>
+<div class="box">Bebida (exemplo)<strong>— Kz</strong></div>
+<div class="box">Café (exemplo)<strong>— Kz</strong></div>
+</div><div class="box">
+<h2>Novo pedido</h2>
+<div class="form">
+<label>Produto<input></label>
+<label>Quantidade<input></label>
+<label>Quarto ou cliente<input></label>
+<label>Pagar já ou conta do quarto<input></label>
+</div>
+<button>Registar pedido</button>
+</div><div class="box scroll"><table>
+<tr><th>Produto</th><th>Stock</th><th>Mínimo</th></tr>
+<tr><td>Bebida (exemplo)</td><td>—</td><td>—</td></tr>
+</table></div>
+</section>
+<section id="caixa">
+<h2 class="title">Caixa</h2>
+<div class="grid">
+<div class="box">Fundo inicial<strong>— Kz</strong></div>
+<div class="box">Entradas<strong>— Kz</strong></div>
+<div class="box">Saídas<strong>— Kz</strong></div>
+<div class="box">Saldo esperado<strong>— Kz</strong></div>
+</div><div class="box scroll"><table>
+<tr><th>Hora</th><th>Descrição</th><th>Método</th><th>Valor</th></tr>
+<tr><td>09:15</td><td>Adiantamento, Cliente A</td><td>Multicaixa</td><td>— Kz</td></tr>
+</table></div><div class="box">
+<h2>Fechar caixa</h2>
+<div class="form">
+<label>Numerário contado<input></label>
+<label>Observações<input></label>
+</div>
+<button>Fechar caixa</button>
+</div>
+</section>
+<section id="relatorios">
+<h2 class="title">Relatórios</h2>
+<div class="box">
+<h2>Gerar relatório</h2>
+<div class="form">
+<label>Tipo de relatório<input></label>
+<label>De<input></label>
+<label>Até<input></label>
+</div>
+<button>Gerar</button>
+</div><button class="sec">Exportar PDF</button> <button class="sec">Exportar Excel</button><div class="box scroll"><table>
+<tr><th>Relatório</th><th>Conteúdo</th></tr>
+<tr><td>Ocupação</td><td>Quartos e permanência</td></tr>
+<tr><td>Financeiro</td><td>Receitas, despesas e dívidas</td></tr>
+<tr><td>Restaurante</td><td>Vendas e stock</td></tr>
+</table></div>
+</section>
+<section id="utilizadores">
+<h2 class="title">Utilizadores</h2>
+<div class="box scroll"><table>
+<tr><th>Nome</th><th>Perfil</th><th>Estado</th></tr>
+<tr><td>Utilizador 1</td><td>Administrador</td><td>Activo</td></tr>
+<tr><td>Utilizador 2</td><td>Gestor</td><td>Activo</td></tr>
+<tr><td>Utilizador 3</td><td>Caixa</td><td>Activo</td></tr>
+</table></div><div class="box">
+<h2>Novo utilizador</h2>
+<div class="form">
+<label>Nome<input></label>
+<label>Nome de utilizador<input></label>
+<label>Perfil<input></label>
+<label>Palavra-passe<input></label>
+</div>
+<button>Criar utilizador</button>
+</div>
+</section>
+<section id="config">
+<h2 class="title">Configurações</h2>
+<div class="box">
+<h2>Dados da hospedaria</h2>
+<div class="form">
+<label>Nome<input></label>
+<label>NIF<input></label>
+<label>Endereço<input></label>
+<label>Contactos<input></label>
+<label>Logótipo<input></label>
+</div>
+<button>Guardar</button>
+</div><div class="box">
+<h2>Horários e cobrança</h2>
+<div class="form">
+<label>Hora de entrada<input></label>
+<label>Hora de saída<input></label>
+<label>Tolerância (minutos)<input></label>
+<label>Intervalo de limpeza<input></label>
+</div>
+<button>Guardar</button>
+</div>
+</section>
+<section id="login">
+<div class="box">
+<h2>Entrar no HMS</h2>
+<label>Utilizador<input></label>
+<label>Palavra-passe<input type="password"></label>
+<a href="#dashboard">Entrar</a>
+</div>
+</section>
+</main>
+</body>
+</html>
